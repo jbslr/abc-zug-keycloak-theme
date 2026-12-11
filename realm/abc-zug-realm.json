@@ -1,0 +1,26 @@
+{
+  "realm": "abc-zug",
+  "enabled": true,
+  "displayName": "abc-zug",
+  "loginTheme": "abc-zug",
+  "registrationAllowed": true,
+  "resetPasswordAllowed": true,
+  "rememberMe": true,
+  "loginWithEmailAllowed": true,
+  "internationalizationEnabled": true,
+  "supportedLocales": ["de", "en"],
+  "defaultLocale": "de",
+  "users": [
+    {
+      "username": "testuser",
+      "enabled": true,
+      "email": "testuser@example.com",
+      "emailVerified": true,
+      "firstName": "Test",
+      "lastName": "User",
+      "credentials": [
+        { "type": "password", "value": "test", "temporary": false }
+      ]
+    }
+  ]
+}

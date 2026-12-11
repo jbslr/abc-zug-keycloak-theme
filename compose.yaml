@@ -1,0 +1,22 @@
+# Local Keycloak for developing the abc-zug login theme.
+# Start:  podman compose up -d
+# Stop:   podman compose down
+name: abc-zug-kc
+
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    container_name: abc-zug-keycloak
+    # start-dev disables theme/template caching, so changes in ./themes
+    # show up on page reload without a restart.
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HTTP_PORT: "8080"
+      KC_HEALTH_ENABLED: "true"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./themes/abc-zug:/opt/keycloak/themes/abc-zug:ro
+      - ./realm:/opt/keycloak/data/import:ro
