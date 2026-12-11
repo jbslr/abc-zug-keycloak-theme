@@ -1,4 +1,322 @@
 /*
  * abc-zug login theme – custom styles.
  * Loaded after the keycloak.v2 styles, so rules here override the defaults.
+ * Colours, font and shapes follow https://abc-zug.info.
  */
+
+:root {
+    /* abc-zug.info palette */
+    --abc-primary: #da6e00;      /* orange: titles, accents, buttons */
+    --abc-secondary: #dea96b;    /* light orange: active state */
+    --abc-contrast: #505050;     /* body text, links, hover */
+    --abc-base: #ffffff;
+    --abc-tertiary: #f6f6f6;
+    --abc-radius: 4px;
+    --abc-header-height: 64px;
+    --abc-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+
+    /* Map the palette onto PatternFly 5 */
+    --pf-v5-global--FontFamily--text: var(--abc-font);
+    --pf-v5-global--FontFamily--heading: var(--abc-font);
+    --pf-v5-global--Color--100: var(--abc-contrast);
+    --pf-v5-global--Color--200: var(--abc-contrast);
+    --pf-v5-global--primary-color--100: var(--abc-primary);
+    --pf-v5-global--primary-color--200: var(--abc-contrast);
+    --pf-v5-global--active-color--100: var(--abc-primary);
+    --pf-v5-global--link--Color: var(--abc-contrast);
+    --pf-v5-global--link--Color--hover: var(--abc-contrast);
+    --pf-v5-global--BorderRadius--sm: var(--abc-radius);
+
+    /* Keycloak's own variables */
+    --keycloak-card-top-color: var(--abc-primary);
+    --keycloak-bg-logo-url: none;
+}
+
+/* ---------- Page background ---------- */
+
+/* Narrow screens: plain light grey, the form is centred. */
+.login-pf body {
+    background: var(--abc-tertiary);
+    color: var(--abc-contrast);
+    font-family: var(--abc-font);
+}
+
+.pf-v5-c-login {
+    padding-top: calc(var(--abc-header-height) + var(--pf-v5-global--spacer--lg));
+}
+
+/*
+ * Wide screens: white page with the poster, and the form placed exactly on the blue
+ * barrel, so the crew (and the robot) work on the form. Barrel position in the
+ * 1403 x 991 poster: x 486-863 (26.9 % wide, centre at 48.1 %), lid at y 494 (35.2 %).
+ * Everything is derived from the poster width P, so the form stays on the barrel
+ * at any window size. The page scrolls normally if the form is taller than the space.
+ */
+@media (min-width: 1100px) {
+    :root {
+        --abc-gap: 1rem;
+        --abc-card-height: 480px;   /* approximate height of the compact form, for vertical fit */
+        --abc-poster-width: min(1403px, 100vw - 2 * var(--abc-gap));
+        --abc-card-width: max(22rem, 0.2687 * var(--abc-poster-width));
+        --abc-poster-x: calc((100vw - var(--abc-poster-width)) / 2);
+        /* Normally below the header; on short windows the poster moves up (under the
+           header) so the form still fits on screen. */
+        --abc-poster-y: min(
+            var(--abc-header-height) + var(--abc-gap),
+            100vh - var(--abc-gap) - var(--abc-card-height) - 0.352 * var(--abc-poster-width)
+        );
+    }
+
+    .login-pf body {
+        background:
+            url("../img/poster-bahnsteig.jpg") no-repeat
+            var(--abc-poster-x) var(--abc-poster-y)
+            / var(--abc-poster-width) auto scroll,
+            var(--abc-base);
+    }
+
+    .pf-v5-c-login {
+        position: static;
+        padding: 0;
+    }
+
+    /* PatternFly makes the container full width and centres the form inside it. */
+    .pf-v5-c-login__container {
+        position: absolute;
+        top: calc(var(--abc-poster-y) + 0.352 * var(--abc-poster-width));
+        left: calc(var(--abc-poster-x) + 0.4808 * var(--abc-poster-width) - var(--abc-card-width) / 2);
+        width: var(--abc-card-width);
+        max-width: none;
+        margin: 0 0 var(--abc-gap);
+        padding: 0;
+        display: block;
+    }
+
+    /* Compact form so it fits on the barrel */
+    .pf-v5-c-login {
+        --pf-v5-c-login__main-header--PaddingTop: var(--pf-v5-global--spacer--lg);
+        --pf-v5-c-login__main-header--md--PaddingRight: var(--pf-v5-global--spacer--lg);
+        --pf-v5-c-login__main-header--md--PaddingLeft: var(--pf-v5-global--spacer--lg);
+        --pf-v5-c-login__main-body--md--PaddingRight: var(--pf-v5-global--spacer--lg);
+        --pf-v5-c-login__main-body--md--PaddingLeft: var(--pf-v5-global--spacer--lg);
+        --pf-v5-c-login__main-body--PaddingBottom: var(--pf-v5-global--spacer--md);
+    }
+
+    #kc-page-title {
+        font-size: var(--pf-v5-global--FontSize--lg);
+    }
+
+    .pf-v5-c-login__main-header {
+        align-items: center;
+    }
+
+    #login-select-toggle {
+        font-size: var(--pf-v5-global--FontSize--sm);
+    }
+
+    .pf-v5-c-form {
+        --pf-v5-c-form--GridGap: var(--pf-v5-global--spacer--md);
+    }
+
+    /* "Remember me" and "Forgot password?" on one line */
+    #kc-form-options,
+    .pf-v5-c-login__main-body .pf-v5-c-form__group .pf-v5-c-check,
+    .pf-v5-c-login__main-body a[href*="reset-credentials"] {
+        font-size: var(--pf-v5-global--FontSize--sm);
+        white-space: nowrap;
+    }
+
+    .pf-v5-c-login__main-footer-band {
+        --pf-v5-c-login__main-footer-band--PaddingTop: var(--pf-v5-global--spacer--sm);
+        --pf-v5-c-login__main-footer-band--PaddingBottom: 0;
+    }
+
+    .pf-v5-c-login__main-footer-band:first-child {
+        margin-block-start: var(--pf-v5-global--spacer--sm);
+    }
+
+    .abc-footer {
+        padding: var(--pf-v5-global--spacer--sm) var(--pf-v5-global--spacer--lg);
+        font-size: var(--pf-v5-global--FontSize--xs);
+        gap: 0;
+    }
+}
+
+/* ---------- Header: white bar with crest and orange name (site's sticky header) ---------- */
+
+#kc-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 10;
+    height: var(--abc-header-height);
+    padding: 8px var(--pf-v5-global--spacer--xl);
+    margin: 0;
+    background: var(--abc-base);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+}
+
+#kc-header-wrapper {
+    margin: 0;
+    padding: 0;
+    color: var(--abc-primary) !important; /* parent forces white with !important */
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.875rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+}
+
+/* The name is a link to abc-zug.info (loginTitleHtml in messages/); the crest is part of it. */
+#kc-header-wrapper a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+#kc-header-wrapper a:hover {
+    text-decoration: underline;
+}
+
+#kc-header-wrapper a::before {
+    content: "";
+    flex: none;
+    width: 48px;
+    height: 48px;
+    background: url("../img/logo.png") no-repeat center / contain;
+}
+
+/* ---------- Card ---------- */
+
+.pf-v5-c-login__main {
+    background-color: var(--abc-base);
+    border-radius: var(--abc-radius);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+.pf-v5-c-login__main-header {
+    border-top-width: 6px;
+}
+
+#kc-page-title {
+    color: var(--abc-contrast);
+    font-weight: 700;
+}
+
+/* ---------- Form fields ---------- */
+
+.pf-v5-c-form-control {
+    --pf-v5-c-form-control--focus--after--BorderBottomColor: var(--abc-primary);
+    --pf-v5-c-form-control--hover--after--BorderBottomColor: var(--abc-primary);
+    border-radius: var(--abc-radius);
+}
+
+.pf-v5-c-check__input,
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--abc-primary);
+}
+
+/* ---------- Buttons: orange, square-ish, grey on hover (site's button style) ---------- */
+
+.pf-v5-c-button {
+    --pf-v5-c-button--BorderRadius: var(--abc-radius);
+    font-weight: 700;
+}
+
+.pf-v5-c-button.pf-m-primary {
+    --pf-v5-c-button--m-primary--BackgroundColor: var(--abc-primary);
+    --pf-v5-c-button--m-primary--Color: var(--abc-base);
+    --pf-v5-c-button--m-primary--hover--BackgroundColor: var(--abc-contrast);
+    --pf-v5-c-button--m-primary--hover--Color: var(--abc-base);
+    --pf-v5-c-button--m-primary--focus--BackgroundColor: var(--abc-contrast);
+    --pf-v5-c-button--m-primary--focus--Color: var(--abc-base);
+    --pf-v5-c-button--m-primary--active--BackgroundColor: var(--abc-secondary);
+    --pf-v5-c-button--m-primary--active--Color: var(--abc-base);
+}
+
+/* Outline buttons, like the site's "mehr erfahren" buttons */
+.pf-v5-c-button.pf-m-secondary,
+.pf-v5-c-button.pf-m-tertiary {
+    --pf-v5-c-button--m-secondary--Color: var(--abc-primary);
+    --pf-v5-c-button--m-secondary--BackgroundColor: var(--abc-base);
+    --pf-v5-c-button--m-secondary--after--BorderColor: var(--abc-primary);
+    --pf-v5-c-button--m-secondary--hover--Color: var(--abc-base);
+    --pf-v5-c-button--m-secondary--hover--BackgroundColor: var(--abc-contrast);
+    --pf-v5-c-button--m-secondary--hover--after--BorderColor: var(--abc-contrast);
+    --pf-v5-c-button--m-secondary--focus--Color: var(--abc-base);
+    --pf-v5-c-button--m-secondary--focus--BackgroundColor: var(--abc-contrast);
+    --pf-v5-c-button--m-secondary--focus--after--BorderColor: var(--abc-contrast);
+    --pf-v5-c-button--m-tertiary--Color: var(--abc-contrast);
+    --pf-v5-c-button--m-tertiary--after--BorderColor: var(--abc-contrast);
+    --pf-v5-c-button--m-tertiary--hover--Color: var(--abc-base);
+    --pf-v5-c-button--m-tertiary--hover--BackgroundColor: var(--abc-contrast);
+    --pf-v5-c-button--m-tertiary--focus--Color: var(--abc-base);
+    --pf-v5-c-button--m-tertiary--focus--BackgroundColor: var(--abc-contrast);
+}
+
+.pf-v5-c-button.pf-m-secondary::after,
+.pf-v5-c-button.pf-m-tertiary::after {
+    border-width: 2px;
+}
+
+/* ---------- Links: grey and underlined, underline goes away on hover ---------- */
+
+.pf-v5-c-login__main a:not(.pf-v5-c-button),
+.pf-v5-c-button.pf-m-link {
+    --pf-v5-c-button--m-link--Color: var(--abc-contrast);
+    --pf-v5-c-button--m-link--hover--Color: var(--abc-contrast);
+    color: var(--abc-contrast);
+    text-decoration: underline;
+}
+
+.pf-v5-c-login__main a:not(.pf-v5-c-button):hover,
+.pf-v5-c-button.pf-m-link:hover {
+    text-decoration: none;
+}
+
+.pf-v5-c-login__main a:not(.pf-v5-c-button):active {
+    color: var(--abc-secondary);
+}
+
+/* ---------- Footer (footer.ftl) ---------- */
+
+.abc-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    text-align: center;
+    padding: var(--pf-v5-global--spacer--md) var(--pf-v5-global--spacer--xl);
+    width: 100%;
+    border-top: 1px solid #eee;
+    background: var(--abc-tertiary);
+    font-size: var(--pf-v5-global--FontSize--sm);
+    color: var(--abc-contrast);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 575px) {
+    :root {
+        --abc-header-height: 56px;
+    }
+
+    .pf-v5-c-login {
+        padding-top: var(--abc-header-height);
+    }
+
+    #kc-header {
+        padding: 4px var(--pf-v5-global--spacer--md);
+    }
+
+    #kc-header-wrapper a::before {
+        width: 40px;
+        height: 40px;
+    }
+}

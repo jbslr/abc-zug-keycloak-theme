@@ -1,14 +1,18 @@
 {
   "realm": "abc-zug",
   "enabled": true,
-  "displayName": "abc-zug",
+  "displayName": "ABC-Zug München-Land",
   "loginTheme": "abc-zug",
+  "emailTheme": "abc-zug",
   "registrationAllowed": true,
   "resetPasswordAllowed": true,
   "rememberMe": true,
   "loginWithEmailAllowed": true,
   "internationalizationEnabled": true,
-  "supportedLocales": ["de", "en"],
+  "supportedLocales": [
+    "de",
+    "en"
+  ],
   "defaultLocale": "de",
   "users": [
     {
@@ -19,8 +23,19 @@
       "firstName": "Test",
       "lastName": "User",
       "credentials": [
-        { "type": "password", "value": "test", "temporary": false }
+        {
+          "type": "password",
+          "value": "test",
+          "temporary": false
+        }
       ]
     }
-  ]
+  ],
+  "displayNameHtml": "ABC-Zug München-Land",
+  "smtpServer": {
+    "host": "mailpit",
+    "port": "1025",
+    "from": "noreply@abc-zug.local",
+    "fromDisplayName": "ABC-Zug München-Land"
+  }
 }

@@ -1,4 +1,4 @@
-# Local Keycloak for developing the abc-zug login theme.
+# Local Keycloak for developing the abc-zug login and email theme.
 # Start:  podman compose up -d
 # Stop:   podman compose down
 name: abc-zug-kc
@@ -15,8 +15,17 @@ services:
       KC_BOOTSTRAP_ADMIN_PASSWORD: admin
       KC_HTTP_PORT: "8080"
       KC_HEALTH_ENABLED: "true"
+    depends_on:
+      - mailpit
     ports:
       - "8080:8080"
     volumes:
       - ./themes/abc-zug:/opt/keycloak/themes/abc-zug:ro
       - ./realm:/opt/keycloak/data/import:ro
+
+  # Catches all emails Keycloak sends. Web UI: http://localhost:8025
+  mailpit:
+    image: docker.io/axllent/mailpit:latest
+    container_name: abc-zug-mailpit
+    ports:
+      - "8025:8025"
